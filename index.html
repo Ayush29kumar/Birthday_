@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Happy Birthday Kshama 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ff6b6b, #4ecdc4);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+            transition: transform 0.1s;
+        }
+
+        .custom-cursor.clicked {
+            transform: scale(2);
+        }
+
+        /* Animated Background */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Matrix Rain Effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        /* Main Container */
+        .main-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Holographic Title */
+        .title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffecd2, #fcb69f);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientMove 3s ease-in-out infinite, glow 2s ease-in-out infinite;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 30px rgba(255,107,107,0.5);
+            transform-style: preserve-3d;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255,107,107,0.5), 0 0 60px rgba(78,205,196,0.3); }
+            50% { text-shadow: 0 0 60px rgba(255,107,107,0.8), 0 0 90px rgba(78,205,196,0.6); }
+        }
+
+        /* Navigation Portal */
+        .nav-portal {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 3rem 0;
+        }
+
+        .portal-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            transform-style: preserve-3d;
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .portal-card:hover::before {
+            left: 100%;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-20px) rotateX(10deg) scale(1.05);
+            box-shadow: 0 30px 60px rgba(255,107,107,0.3);
+            border-color: rgba(255,107,107,0.5);
+        }
+
+        .portal-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .portal-card:nth-child(1) .portal-icon { animation-delay: 0s; }
+        .portal-card:nth-child(2) .portal-icon { animation-delay: 0.5s; }
+        .portal-card:nth-child(3) .portal-icon { animation-delay: 1s; }
+        .portal-card:nth-child(4) .portal-icon { animation-delay: 1.5s; }
+        .portal-card:nth-child(5) .portal-icon { animation-delay: 2s; }
+        .portal-card:nth-child(6) .portal-icon { animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .portal-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .portal-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.4;
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #ff6b6b, transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFloat 8s infinite linear;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(200px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Countdown with Advanced Styling */
+        .countdown-section {
+            margin: 3rem 0;
+            perspective: 1000px;
+        }
+
+        .countdown-container {
+            background: linear-gradient(135deg, rgba(255,107,107,0.2), rgba(78,205,196,0.2));
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 30px;
+            border: 2px solid rgba(255,255,255,0.3);
+            transform-style: preserve-3d;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1) rotateX(0deg); }
+            50% { transform: scale(1.02) rotateX(2deg); }
+        }
+
+        .countdown-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .time-cube {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1));
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .time-cube:hover {
+            transform: rotateY(10deg) rotateX(10deg);
+        }
+
+        .time-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            display: block;
+            text-shadow: 0 0 20px rgba(255,107,107,0.5);
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Photo Gallery */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .photo-card:nth-child(1) { animation-delay: 0.5s; }
+        .photo-card:nth-child(2) { animation-delay: 0.7s; }
+        .photo-card:nth-child(3) { animation-delay: 0.9s; }
+        .photo-card:nth-child(4) { animation-delay: 1.1s; }
+        .photo-card:nth-child(5) { animation-delay: 1.3s; }
+        .photo-card:nth-child(6) { animation-delay: 1.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 15px;
+            border: 2px dashed #ccc;
+        }
+
+        .photo-caption {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .love-message {
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .love-message h2 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+        }
+
+        .love-message p {
+            color: #333;
+            line-height: 1.6;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255,182,193,0.7);
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .countdown {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 400px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .countdown h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .time-unit {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 10px;
+            min-width: 70px;
+        }
+
+        .time-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+        }
+
+        /* Secret Button */
+        .secret-unlock {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .secret-unlock:hover {
+            transform: scale(1.1) rotate(360deg);
+            box-shadow: 0 15px 40px rgba(255,107,107,0.6);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,107,107,0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255,107,107,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,107,107,0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-portal {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .portal-card {
+                padding: 20px;
+            }
+            
+            .time-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 100px;
+            height: 100px;
+            border: 3px solid rgba(255,107,107,0.3);
+            border-top: 3px solid #ff6b6b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Animated Background -->
+    <div class="stars-container" id="starsContainer"></div>
+    <canvas class="matrix-rain" id="matrixCanvas"></canvas>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1 class="title" data-text="Happy Birthday Kshama">Happy Birthday Kshama</h1>
+        
+        <!-- Countdown Section -->
+        <div class="countdown-section">
+            <div class="countdown-container">
+                <h2 class="countdown-title">🕛 Countdown to Magic</h2>
+                <div class="time-grid" id="countdown">
+                    <div class="time-cube">
+                        <span class="time-number" id="hours">00</span>
+                        <span class="time-label">Hours</span>
+                    </div>
+                    <div class="time-cube">
+                        <span class="time-number" id="minutes">00</span>
+                        <span class="time-label">Minutes</span>
+                    </div>
+                    <div class="time-cube">
+                        <span class="time-number" id="seconds">00</span>
+                        <span class="time-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Portal -->
+        <div class="nav-portal">
+            <div class="portal-card" onclick="navigateTo('gallery.html')">
+                <span class="portal-icon">📸</span>
+                <h3 class="portal-title">Memory Gallery</h3>
+                <p class="portal-description">Interactive 3D photo experience with our beautiful moments</p>
+            </div>
+
+            <div class="portal-card" onclick="navigateTo('game.html')">
+                <span class="portal-icon">🎮</span>
+                <h3 class="portal-title">Love Puzzle</h3>
+                <p class="portal-description">Solve the puzzle to unlock a special surprise message</p>
+            </div>
+
+            <div class="portal-card" onclick="navigateTo('music.html')">
+                <span class="portal-icon">🎵</span>
+                <h3 class="portal-title">Music Box</h3>
+                <p class="portal-description">Interactive music box with our favorite songs</p>
+            </div>
+
+            <div class="portal-card" onclick="navigateTo('timeline.html')">
+                <span class="portal-icon">💫</span>
+                <h3 class="portal-title">Our Story</h3>
+                <p class="portal-description">Animated timeline of our journey together</p>
+            </div>
+
+            <div class="portal-card" onclick="navigateTo('wishes.html')">
+                <span class="portal-icon">🌟</span>
+                <h3 class="portal-title">Birthday Wishes</h3>
+                <p class="portal-description">Make a wish and watch the magic happen</p>
+            </div>
+
+            <div class="portal-card" onclick="navigateTo('surprise.html')">
+                <span class="portal-icon">🎁</span>
+                <h3 class="portal-title">Final Surprise</h3>
+                <p class="portal-description">The ultimate birthday surprise awaits...</p>
+            </div>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="photo-gallery">
+            <div class="photo-card">
+                <img src="bookstore1.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:15px;">
+                <div class="photo-caption">Your beautiful smile in the bookstore</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="traditional1.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:15px;">
+                <div class="photo-caption">Absolutely radiant in traditional attire</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="bookstore2.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:15px;">
+                <div class="photo-caption">Lost in books, found in beauty</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="traditional2.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:15px;">
+                <div class="photo-caption">Elegance personified</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="family_moment.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:15px;">
+                <div class="photo-caption">Happy moments with you</div>
+            </div>
+            
+            <div class="photo-card">
+                <img src="twilight_path.jpg" style="width:100%; height:300px; object-fit:cover; border-radius:15px;">
+                <div class="photo-caption">Dreamy evening vibes</div>
+            </div>
+        </div>
+
+        <div class="love-message">
+            <h2>💕 A Message From My Heart 💕</h2>
+            <p>
+                Another year of your amazing life begins at midnight! You bring so much joy and positivity to everyone around you. 
+                Your beautiful smile and kind heart make the world a brighter place. 
+                I'm grateful to know someone as incredible as you, and I hope this new year brings you all the happiness you deserve.
+                Here's to celebrating YOU - your dreams, your laughter, and all the wonderful moments ahead. 
+                Happy Birthday! May this year be filled with magic, adventure, and everything your heart desires! 🎂✨
+            </p>
+        </div>
+    </div>
+
+    <!-- Secret Button -->
+    <button class="secret-unlock" onclick="secretMode()" title="Developer Mode">⚡</button>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 2000);
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('clicked');
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursor.classList.remove('clicked');
+        });
+
+        // Create Stars
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // Matrix Rain Effect
+        function initMatrix() {
+            const canvas = document.getElementById('matrixCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const letters = '♥♡💕💖💗💝💘💞💓💟💌💋💍👑🌹🎀';
+            const fontSize = 15;
+            const columns = canvas.width / fontSize;
+            const drops = Array(Math.floor(columns)).fill(1);
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#ff6b6b';
+                ctx.font = fontSize + 'px monospace';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = letters[Math.floor(Math.random() * letters.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 50);
+        }
+
+        // Floating Particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDuration = Math.random() * 5 + 5 + 's';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 10000);
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            
+            const timeDifference = tomorrow - now;
+            
+            if (timeDifference > 0) {
+                const hours = Math.floor(timeDifference / (1000 * 60 * 60));
+                const minutes = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeDifference % (1000 * 60)) / 1000);
+                
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                document.getElementById('countdown').innerHTML = 
+                    '<div style="grid-column: 1/-1; font-size: 3rem; color: #ff6b6b;">🎉 HAPPY BIRTHDAY! 🎉</div>';
+                triggerBirthdayExplosion();
+            }
+        }
+
+        // Birthday Explosion Effect
+        function triggerBirthdayExplosion() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createFirework();
+                }, i * 50);
+            }
+        }
+
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.style.position = 'fixed';
+            firework.style.left = Math.random() * 100 + 'vw';
+            firework.style.top = Math.random() * 100 + 'vh';
+            firework.style.fontSize = '30px';
+            firework.style.pointerEvents = 'none';
+            firework.style.zIndex = '10001';
+            firework.innerHTML = ['🎆', '🎇', '✨', '🌟', '💫', '🎊'][Math.floor(Math.random() * 6)];
+            firework.style.animation = 'float 3s ease-out forwards';
+            document.body.appendChild(firework);
+            
+            setTimeout(() => firework.remove(), 3000);
+        }
+
+        // Navigation Function
+        function navigateTo(page) {
+            // Create portal effect
+            const portal = document.createElement('div');
+            portal.style.position = 'fixed';
+            portal.style.top = '50%';
+            portal.style.left = '50%';
+            portal.style.width = '0';
+            portal.style.height = '0';
+            portal.style.background = 'radial-gradient(circle, #ff6b6b, #4ecdc4)';
+            portal.style.borderRadius = '50%';
+            portal.style.transform = 'translate(-50%, -50%)';
+            portal.style.zIndex = '10002';
+            portal.style.transition = 'all 1s ease';
+            document.body.appendChild(portal);
+            
+            setTimeout(() => {
+                portal.style.width = '300vw';
+                portal.style.height = '300vh';
+            }, 100);
+            
+            setTimeout(() => {
+                // Actually navigate to the page
+                window.location.href = page;
+            }, 1000);
+        }
+
+        // Secret Developer Mode
+        function secretMode() {
+            document.body.style.filter = 'hue-rotate(180deg) invert(0.1)';
+            
+            // Add some Easter eggs
+            const codes = document.createElement('div');
+            codes.style.position = 'fixed';
+            codes.style.top = '10px';
+            codes.style.right = '10px';
+            codes.style.background = 'rgba(0,0,0,0.8)';
+            codes.style.color = '#00ff00';
+            codes.style.padding = '20px';
+            codes.style.borderRadius = '10px';
+            codes.style.fontFamily = 'monospace';
+            codes.style.fontSize = '12px';
+            codes.style.zIndex = '10003';
+            codes.innerHTML = `
+                <div>🔧 DEVELOPER MODE ACTIVATED</div>
+                <div>💖 Love Level: MAXIMUM</div>
+                <div>🎂 Birthday Hype: ∞</div>
+                <div>⚡ Engineering Power: UNLEASHED</div>
+                <div>🚀 Surprise Factor: OVER 9000!</div>
+            `;
+            document.body.appendChild(codes);
+            
+            setTimeout(() => {
+                document.body.style.filter = 'none';
+                codes.remove();
+            }, 5000);
+        }
+
+        // Initialize Everything
+        createStars();
+        initMatrix();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        setInterval(createParticle, 3000);
+
+        // Add interactive sound effects (visual feedback for now)
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.background = 'radial-gradient(circle, rgba(255,107,107,0.5), transparent)';
+            ripple.style.borderRadius = '50%';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '9999';
+            ripple.style.transition = 'all 0.6s ease';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.style.width = '100px';
+                ripple.style.height = '100px';
+                ripple.style.opacity = '0';
+            }, 50);
+            
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Konami Code Easter Egg
+        let konamiCode = [];
+        const konami = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65]; // ↑↑↓↓←→←→BA
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > konami.length) {
+                konamiCode.shift();
+            }
+            
+            if (konamiCode.join(',') === konami.join(',')) {
+                alert('🎉 KONAMI CODE ACTIVATED! 🎉\nYou found the secret engineer Easter egg!');
+                triggerBirthdayExplosion();
+                konamiCode = [];
+            }
+        });
+    </script>
+</body>
+</html>

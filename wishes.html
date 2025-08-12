@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Birthday Wishes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #4a6741, #8e44ad);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Shooting Stars Background */
+        .shooting-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: shoot 3s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translateX(-100px) translateY(-100px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(300px) translateY(300px);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .wishes-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .wishes-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #ffd93d, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease infinite;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 30px rgba(255,107,107,0.5);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Wish Making Section */
+        .wish-maker {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 2rem auto;
+            max-width: 600px;
+            border: 2px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wish-maker::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #ffd93d, #ff6b6b);
+            background-size: 400% 400%;
+            border-radius: 32px;
+            z-index: -1;
+            animation: gradientBorder 5s ease infinite;
+        }
+
+        @keyframes gradientBorder {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .wish-candle {
+            font-size: 8rem;
+            margin: 2rem 0;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: candleFlicker 2s ease-in-out infinite;
+        }
+
+        .wish-candle:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes candleFlicker {
+            0%, 100% { text-shadow: 0 0 20px orange, 0 0 40px red; }
+            50% { text-shadow: 0 0 40px orange, 0 0 60px red; }
+        }
+
+        .wish-input {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            backdrop-filter: blur(10px);
+            margin: 20px 0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .wish-input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.02);
+        }
+
+        .wish-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .make-wish-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 20px 40px;
+            border-radius: 25px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            margin: 20px 0;
+        }
+
+        .make-wish-btn:hover {
+            transform: translateY(-5px) rotateX(10deg);
+            box-shadow: 0 15px 30px rgba(255,107,107,0.4);
+        }
+
+        /* Wishes Display */
+        .wishes-display {
+            margin: 3rem 0;
+        }
+
+        .wish-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: wishAppear 1s ease forwards;
+            position: relative;
+        }
+
+        @keyframes wishAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .wish-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .wish-from {
+            font-size: 1rem;
+            color: #4ecdc4;
+            text-align: right;
+        }
+
+        /* Magic Effects */
+        .magic-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: magicFloat 3s ease-out forwards;
+        }
+
+        @keyframes magicFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(2) rotate(360deg);
+            }
+        }
+
+        /* Constellation Effect */
+        .constellation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .constellation-star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Special Birthday Messages */
+        .birthday-messages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 3rem 0;
+        }
+
+        .message-bubble {
+            background: linear-gradient(135deg, rgba(255,107,107,0.2), rgba(78,205,196,0.2));
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .message-bubble:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255,107,107,0.3);
+        }
+
+        .message-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .message-title {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .message-text {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.5;
+        }
+
+        /* Navigation */
+        .nav-back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-back:hover {
+            transform: translateX(-10px);
+            box-shadow: 10px 10px 30px rgba(255,107,107,0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .wishes-container {
+                padding: 10px;
+            }
+            
+            .wish-maker {
+                padding: 25px;
+                margin: 1rem 0;
+            }
+            
+            .wish-candle {
+                font-size: 6rem;
+            }
+            
+            .birthday-messages {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Blown Candle Effect */
+        .candle-blown {
+            animation: blowOut 2s ease-out forwards;
+        }
+
+        @keyframes blowOut {
+            0% { 
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% { 
+                transform: scale(1.2);
+            }
+            100% { 
+                transform: scale(0.8);
+                opacity: 0.3;
+                filter: grayscale(100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <button class="nav-back" onclick="goBack()">← Back to Universe</button>
+
+    <!-- Shooting Stars -->
+    <div class="shooting-stars" id="shootingStars"></div>
+
+    <!-- Constellation -->
+    <div class="constellation" id="constellation"></div>
+
+    <!-- Main Container -->
+    <div class="wishes-container">
+        <h1 class="wishes-title">🌟 Make a Birthday Wish 🌟</h1>
+        
+        <!-- Wish Maker -->
+        <div class="wish-maker">
+            <h2 style="color: #4ecdc4; margin-bottom: 1rem;">✨ Magical Wish Candle ✨</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 1rem; opacity: 0.9;">
+                Click the candle, make a wish, and watch the magic happen!
+            </p>
+            
+            <div class="wish-candle" id="wishCandle" onclick="prepareWish()">🕯️</div>
+            
+            <div id="wishForm" style="display: none;">
+                <input type="text" class="wish-input" id="wishInput" placeholder="Write your birthday wish here..." maxlength="100">
+                <br>
+                <button class="make-wish-btn" onclick="makeWish()">✨ Make My Wish ✨</button>
+            </div>
+            
+            <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 1rem;">
+                💫 Birthday wishes have special magic - they're more likely to come true! 💫
+            </p>
+        </div>
+
+        <!-- Birthday Messages -->
+        <div class="birthday-messages">
+            <div class="message-bubble" onclick="showSpecialMessage(1)">
+                <span class="message-icon">🎂</span>
+                <div class="message-title">Birthday Magic</div>
+                <div class="message-text">Today is your day to shine brighter than all the stars!</div>
+            </div>
+
+            <div class="message-bubble" onclick="showSpecialMessage(2)">
+                <span class="message-icon">🌟</span>
+                <div class="message-title">Dreams Come True</div>
+                <div class="message-text">May all your beautiful dreams take flight this year!</div>
+            </div>
+
+            <div class="message-bubble" onclick="showSpecialMessage(3)">
+                <span class="message-icon">💖</span>
+                <div class="message-title">You Are Amazing</div>
+                <div class="message-text">Never forget how incredibly special and wonderful you are!</div>
+            </div>
+
+            <div class="message-bubble" onclick="showSpecialMessage(4)">
+                <span class="message-icon">🚀</span>
+                <div class="message-title">Adventure Awaits</div>
+                <div class="message-text">This new year will bring amazing adventures and opportunities!</div>
+            </div>
+
+            <div class="message-bubble" onclick="showSpecialMessage(5)">
+                <span class="message-icon">💝</span>
+                <div class="message-title">Grateful</div>
+                <div class="message-text">So grateful to know someone as incredible as you!</div>
+            </div>
+
+            <div class="message-bubble" onclick="showSpecialMessage(6)">
+                <span class="message-icon">🎉</span>
+                <div class="message-title">Celebrate</div>
+                <div class="message-text">Today we celebrate YOU and all the joy you bring to the world!</div>
+            </div>
+        </div>
+
+        <!-- Wishes Display -->
+        <div class="wishes-display" id="wishesDisplay"></div>
+    </div>
+
+    <script>
+        let wishCount = 0;
+        let candleBlown = false;
+
+        // Create shooting stars
+        function createShootingStars() {
+            const container = document.getElementById('shootingStars');
+            
+            setInterval(() => {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+                
+                setTimeout(() => {
+                    star.remove();
+                }, 3000);
+            }, 2000);
+        }
+
+        // Create constellation
+        function createConstellation() {
+            const container = document.getElementById('constellation');
+            
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.className = 'constellation-star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // Prepare wish making
+        function prepareWish() {
+            if (candleBlown) {
+                alert('🕯️ Light a new candle to make another wish! ✨');
+                document.getElementById('wishCandle').innerHTML = '🕯️';
+                document.getElementById('wishCandle').classList.remove('candle-blown');
+                candleBlown = false;
+                return;
+            }
+
+            const candle = document.getElementById('wishCandle');
+            const form = document.getElementById('wishForm');
+            
+            // Animate candle
+            candle.style.animation = 'candleFlicker 0.5s ease-in-out infinite';
+            
+            // Show wish form
+            form.style.display = 'block';
+            
+            // Focus on input
+            setTimeout(() => {
+                document.getElementById('wishInput').focus();
+            }, 500);
+
+            // Create sparkles
+            createSparkles(candle);
+        }
+
+        // Make the wish
+        function makeWish() {
+            const wishText = document.getElementById('wishInput').value.trim();
+            
+            if (!wishText) {
+                alert('💫 Please write your wish first! ✨');
+                return;
+            }
+
+            // Blow out candle
+            const candle = document.getElementById('wishCandle');
+            candle.classList.add('candle-blown');
+            candle.innerHTML = '💨';
+            candleBlown = true;
+
+            // Hide form
+            document.getElementById('wishForm').style.display = 'none';
+            document.getElementById('wishInput').value = '';
+
+            // Create massive magic effect
+            createWishMagic();
+
+            // Add wish to display
+            setTimeout(() => {
+                addWishToDisplay(wishText);
+            }, 2000);
+
+            // Show success message
+            setTimeout(() => {
+                alert('🌟 Your wish has been sent to the universe! 🌟\n\nMay all your dreams come true on this special day! 🎂✨');
+            }, 3000);
+        }
+
+        // Add wish to display
+        function addWishToDisplay(wishText) {
+            const display = document.getElementById('wishesDisplay');
+            wishCount++;
+
+            const wishCard = document.createElement('div');
+            wishCard.className = 'wish-card';
+            wishCard.style.animationDelay = '0s';
+            wishCard.innerHTML = `
+                <div class="wish-text">"${wishText}"</div>
+                <div class="wish-from">~ Birthday Wish #${wishCount} ✨</div>
+            `;
+
+            display.appendChild(wishCard);
+        }
+
+        // Create sparkles around element
+        function createSparkles(element) {
+            const rect = element.getBoundingClientRect();
+            const sparkles = ['✨', '🌟', '💫', '⭐', '🎇', '🎆'];
+
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'magic-particle';
+                    sparkle.innerHTML = sparkles[Math.floor(Math.random() * sparkles.length)];
+                    sparkle.style.fontSize = '20px';
+                    sparkle.style.left = (rect.left + Math.random() * rect.width) + 'px';
+                    sparkle.style.top = (rect.top + Math.random() * rect.height) + 'px';
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Create wish magic effect
+        function createWishMagic() {
+            const magicElements = ['🌟', '✨', '💫', '🎆', '🎇', '💖', '🎉', '🎊', '🌙', '⭐'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const magic = document.createElement('div');
+                    magic.className = 'magic-particle';
+                    magic.innerHTML = magicElements[Math.floor(Math.random() * magicElements.length)];
+                    magic.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    magic.style.left = Math.random() * 100 + 'vw';
+                    magic.style.top = Math.random() * 100 + 'vh';
+                    magic.style.color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                    document.body.appendChild(magic);
+                    
+                    setTimeout(() => magic.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        // Show special message
+        function showSpecialMessage(messageNum) {
+            const messages = [
+                "",
+                "🎂 Today is YOUR day! Every candle on your cake represents a year of amazing memories and accomplishments. You deserve all the happiness in the world! 🌟",
+                "🌟 Dreams are like stars - they guide us through the darkest nights. This year, let your dreams shine brighter than ever before! Your potential is limitless! ✨",
+                "💖 You are a rare gem in this world. Your kindness, intelligence, and beautiful spirit make everyone around you feel special. Never forget how truly amazing you are! 👑",
+                "🚀 Adventure is calling your name! This new year of life will bring incredible opportunities, exciting journeys, and beautiful surprises. Get ready for an amazing ride! 🌈",
+                "💝 Having someone like you in this world makes it so much brighter. Your presence is a gift to everyone who knows you. Thank you for being absolutely wonderful! 🌺",
+                "🎉 PARTY TIME! Today we celebrate the amazing person you are and all the incredible things you've accomplished. You make the world a better place just by being in it! 🎊"
+            ];
+
+            alert(messages[messageNum]);
+            createSparkles(event.target);
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        createShootingStars();
+        createConstellation();
+
+        // Welcome message
+        setTimeout(() => {
+            alert('🌟 Welcome to the Birthday Wish Chamber! 🌟\n\n✨ Click the magic candle to make a special birthday wish!\n🎂 Tap the message bubbles for birthday surprises!\n💫 Remember: Birthday wishes have extra magic power!');
+        }, 1000);
+
+        // Add keyboard support for wish making
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && document.getElementById('wishInput') === document.activeElement) {
+                makeWish();
+            }
+        });
+    </script>
+</body>
+</html>

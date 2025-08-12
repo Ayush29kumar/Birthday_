@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Birthday Music Box</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .musical-notes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .note {
+            position: absolute;
+            font-size: 30px;
+            animation: noteFloat 8s infinite ease-in-out;
+        }
+
+        @keyframes noteFloat {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) translateX(100px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(-10vh) translateX(200px) rotate(360deg);
+            }
+        }
+
+        /* Main Container */
+        .music-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .music-title {
+            font-size: clamp(2rem, 6vw, 4rem);
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Music Player */
+        .music-player {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 2rem auto;
+            max-width: 800px;
+            border: 2px solid rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .music-player::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #ffd93d, #ff6b6b);
+            background-size: 400% 400%;
+            border-radius: 27px;
+            z-index: -1;
+            animation: gradientBorder 4s ease infinite;
+        }
+
+        @keyframes gradientBorder {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .current-song {
+            margin-bottom: 2rem;
+        }
+
+        .song-display {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .song-title {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+        }
+
+        .song-artist {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        .song-genre {
+            font-size: 0.9rem;
+            color: #4ecdc4;
+            font-style: italic;
+        }
+
+        /* Music Categories */
+        .music-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 3rem 0;
+        }
+
+        .category-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            border-color: #ff6b6b;
+            box-shadow: 0 20px 40px rgba(255,107,107,0.3);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        /* Song List */
+        .song-list {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .song-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .song-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-left-color: #ff6b6b;
+            transform: translateX(10px);
+        }
+
+        .song-item.active {
+            background: rgba(255,107,107,0.2);
+            border-left-color: #ff6b6b;
+        }
+
+        /* Controls */
+        .music-controls {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            font-size: 1rem;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-5px) rotateX(10deg);
+            box-shadow: 0 15px 30px rgba(255,107,107,0.4);
+        }
+
+        .play-btn {
+            font-size: 2rem;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Equalizer Animation */
+        .equalizer {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin: 20px 0;
+            height: 50px;
+            align-items: flex-end;
+        }
+
+        .eq-bar {
+            width: 8px;
+            background: linear-gradient(to top, #ff6b6b, #4ecdc4);
+            border-radius: 4px;
+            animation: equalize 1s ease-in-out infinite;
+        }
+
+        .eq-bar:nth-child(1) { animation-delay: 0s; }
+        .eq-bar:nth-child(2) { animation-delay: 0.1s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.3s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(6) { animation-delay: 0.5s; }
+        .eq-bar:nth-child(7) { animation-delay: 0.6s; }
+
+        @keyframes equalize {
+            0%, 100% { height: 10px; }
+            50% { height: 40px; }
+        }
+
+        /* Navigation */
+        .nav-back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .nav-back:hover {
+            transform: translateX(-10px);
+            box-shadow: 10px 10px 30px rgba(255,107,107,0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .music-categories {
+                grid-template-columns: 1fr;
+            }
+            
+            .music-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .play-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <button class="nav-back" onclick="goBack()">← Back to Universe</button>
+
+    <!-- Musical Notes Background -->
+    <div class="musical-notes" id="musicalNotes"></div>
+
+    <!-- Main Container -->
+    <div class="music-container">
+        <h1 class="music-title">🎵 Birthday Music Box 🎵</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Your personal soundtrack of amazing songs!</p>
+
+        <!-- Music Player -->
+        <div class="music-player">
+            <div class="current-song">
+                <h2 style="color: #4ecdc4; margin-bottom: 1rem;">🎶 Now Playing</h2>
+                <div class="song-display" id="currentSong">
+                    <div class="song-title">Select a song to play</div>
+                    <div class="song-artist">Choose from Indian or Korean hits below</div>
+                    <div class="song-genre">🎵 Ready to dance? 🎵</div>
+                </div>
+            </div>
+
+            <!-- Equalizer -->
+            <div class="equalizer" id="equalizer" style="display: none;">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+
+            <!-- Music Controls -->
+            <div class="music-controls">
+                <button class="control-btn" onclick="previousSong()">⏮️ Previous</button>
+                <button class="control-btn play-btn" onclick="togglePlay()" id="playBtn">▶️</button>
+                <button class="control-btn" onclick="nextSong()">⏭️ Next</button>
+                <button class="control-btn" onclick="shuffleSongs()">🔀 Shuffle</button>
+            </div>
+        </div>
+
+        <!-- Music Categories -->
+        <div class="music-categories">
+            <div class="category-card" onclick="showCategory('indian')">
+                <span class="category-icon">🇮🇳</span>
+                <h3>Bollywood Hits</h3>
+                <p>Magical Indian melodies</p>
+                <div class="song-list" id="indianSongs"></div>
+            </div>
+
+            <div class="category-card" onclick="showCategory('korean')">
+                <span class="category-icon">🇰🇷</span>
+                <h3>K-Pop Favorites</h3>
+                <p>Korean sensations</p>
+                <div class="song-list" id="koreanSongs"></div>
+            </div>
+
+            <div class="category-card" onclick="showCategory('birthday')">
+                <span class="category-icon">🎂</span>
+                <h3>Birthday Specials</h3>
+                <p>Songs just for you</p>
+                <div class="song-list" id="birthdaySongs"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSongIndex = 0;
+        let isPlaying = false;
+        let currentPlaylist = [];
+
+        // Song Database
+        const songs = {
+            indian: [
+                { title: "Kesariya", artist: "Arijit Singh", genre: "Bollywood Romance", emoji: "🌼" },
+                { title: "Apna Bana Le", artist: "Arijit Singh", genre: "Bollywood Melody", emoji: "💝" },
+                { title: "Raataan Lambiyan", artist: "Tanishk Bagchi", genre: "Punjabi Pop", emoji: "🌙" },
+                { title: "Manike", artist: "Yohani", genre: "Sri Lankan Hit", emoji: "✨" },
+                { title: "Dil Diyan Gallan", artist: "Atif Aslam", genre: "Bollywood Romance", emoji: "💕" },
+                { title: "Tum Hi Aana", artist: "Jubin Nautiyal", genre: "Bollywood Melody", emoji: "🎵" },
+                { title: "Bekhayali", artist: "Sachet Tandon", genre: "Bollywood Emotional", emoji: "🎭" },
+                { title: "Vaaste", artist: "Dhvani Bhanushali", genre: "Pop", emoji: "🌈" }
+            ],
+            korean: [
+                { title: "Dynamite", artist: "BTS", genre: "K-Pop", emoji: "💥" },
+                { title: "Butter", artist: "BTS", genre: "K-Pop", emoji: "🧈" },
+                { title: "SOLO", artist: "JENNIE (BLACKPINK)", genre: "K-Pop", emoji: "👑" },
+                { title: "How You Like That", artist: "BLACKPINK", genre: "K-Pop", emoji: "🔥" },
+                { title: "Gangnam Style", artist: "PSY", genre: "K-Pop Classic", emoji: "🐎" },
+                { title: "Kill This Love", artist: "BLACKPINK", genre: "K-Pop", emoji: "💔" },
+                { title: "Boy With Luv", artist: "BTS ft. Halsey", genre: "K-Pop", emoji: "💜" },
+                { title: "Lovesick Girls", artist: "BLACKPINK", genre: "K-Pop", emoji: "💖" }
+            ],
+            birthday: [
+                { title: "Happy Birthday To You", artist: "Traditional", genre: "Birthday Classic", emoji: "🎂" },
+                { title: "Birthday Girl", artist: "Katy Perry", genre: "Pop Celebration", emoji: "🎉" },
+                { title: "It's Your Birthday", artist: "R. Kelly", genre: "R&B Birthday", emoji: "🎈" },
+                { title: "Birthday", artist: "The Beatles", genre: "Rock Classic", emoji: "🎸" },
+                { title: "Janamdin Mubarak", artist: "Bollywood", genre: "Hindi Birthday", emoji: "🎁" },
+                { title: "Birthday Cake", artist: "Rihanna", genre: "Pop", emoji: "🍰" }
+            ]
+        };
+
+        // Create floating musical notes
+        function createMusicalNotes() {
+            const notesContainer = document.getElementById('musicalNotes');
+            const notes = ['🎵', '🎶', '🎼', '🎤', '🎧', '🎸', '🎹', '🥁'];
+            
+            for (let i = 0; i < 15; i++) {
+                const note = document.createElement('div');
+                note.className = 'note';
+                note.innerHTML = notes[Math.floor(Math.random() * notes.length)];
+                note.style.left = Math.random() * 100 + '%';
+                note.style.animationDelay = Math.random() * 8 + 's';
+                note.style.animationDuration = (Math.random() * 3 + 6) + 's';
+                notesContainer.appendChild(note);
+            }
+        }
+
+        // Show category songs
+        function showCategory(category) {
+            // Hide all song lists
+            document.querySelectorAll('.song-list').forEach(list => {
+                list.style.display = 'none';
+            });
+
+            // Show selected category
+            const songList = document.getElementById(category + 'Songs');
+            songList.style.display = 'block';
+            songList.innerHTML = '';
+
+            // Populate songs
+            songs[category].forEach((song, index) => {
+                const songItem = document.createElement('div');
+                songItem.className = 'song-item';
+                songItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 1.1rem; font-weight: bold; color: #ff6b6b;">
+                                ${song.emoji} ${song.title}
+                            </div>
+                            <div style="font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-top: 5px;">
+                                ${song.artist} • ${song.genre}
+                            </div>
+                        </div>
+                        <div style="font-size: 1.5rem;">▶️</div>
+                    </div>
+                `;
+                songItem.onclick = () => playSong(song, category, index);
+                songList.appendChild(songItem);
+            });
+
+            currentPlaylist = songs[category];
+        }
+
+        // Play selected song
+        function playSong(song, category, index) {
+            currentSongIndex = index;
+            currentPlaylist = songs[category];
+            
+            // Update current song display
+            document.getElementById('currentSong').innerHTML = `
+                <div class="song-title">${song.emoji} ${song.title}</div>
+                <div class="song-artist">${song.artist}</div>
+                <div class="song-genre">${song.genre}</div>
+            `;
+
+            // Update active song
+            document.querySelectorAll('.song-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.closest('.song-item').classList.add('active');
+
+            // Start "playing"
+            isPlaying = true;
+            document.getElementById('playBtn').innerHTML = '⏸️';
+            document.getElementById('equalizer').style.display = 'flex';
+
+            // Create celebration effect
+            createMusicParticles();
+        }
+
+        // Toggle play/pause
+        function togglePlay() {
+            if (currentPlaylist.length === 0) {
+                alert('🎵 Please select a song first! Choose from the categories below.');
+                return;
+            }
+
+            isPlaying = !isPlaying;
+            document.getElementById('playBtn').innerHTML = isPlaying ? '⏸️' : '▶️';
+            document.getElementById('equalizer').style.display = isPlaying ? 'flex' : 'none';
+
+            if (isPlaying) {
+                createMusicParticles();
+            }
+        }
+
+        // Previous song
+        function previousSong() {
+            if (currentPlaylist.length === 0) return;
+            
+            currentSongIndex = (currentSongIndex - 1 + currentPlaylist.length) % currentPlaylist.length;
+            const song = currentPlaylist[currentSongIndex];
+            
+            document.getElementById('currentSong').innerHTML = `
+                <div class="song-title">${song.emoji} ${song.title}</div>
+                <div class="song-artist">${song.artist}</div>
+                <div class="song-genre">${song.genre}</div>
+            `;
+            
+            if (isPlaying) createMusicParticles();
+        }
+
+        // Next song
+        function nextSong() {
+            if (currentPlaylist.length === 0) return;
+            
+            currentSongIndex = (currentSongIndex + 1) % currentPlaylist.length;
+            const song = currentPlaylist[currentSongIndex];
+            
+            document.getElementById('currentSong').innerHTML = `
+                <div class="song-title">${song.emoji} ${song.title}</div>
+                <div class="song-artist">${song.artist}</div>
+                <div class="song-genre">${song.genre}</div>
+            `;
+            
+            if (isPlaying) createMusicParticles();
+        }
+
+        // Shuffle songs
+        function shuffleSongs() {
+            if (currentPlaylist.length === 0) {
+                // Create a mixed playlist
+                currentPlaylist = [...songs.indian, ...songs.korean, ...songs.birthday];
+            }
+            
+            currentSongIndex = Math.floor(Math.random() * currentPlaylist.length);
+            const song = currentPlaylist[currentSongIndex];
+            
+            document.getElementById('currentSong').innerHTML = `
+                <div class="song-title">${song.emoji} ${song.title}</div>
+                <div class="song-artist">${song.artist}</div>
+                <div class="song-genre">${song.genre} • Shuffled</div>
+            `;
+            
+            createMusicParticles();
+            alert('🔀 Shuffled! Enjoy the surprise mix!');
+        }
+
+        // Create music particles
+        function createMusicParticles() {
+            const particles = ['🎵', '🎶', '💖', '✨', '🌟', '💫'];
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                    particle.style.position = 'fixed';
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.top = Math.random() * 100 + 'vh';
+                    particle.style.fontSize = '20px';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '9999';
+                    particle.style.animation = 'noteFloat 3s ease-out forwards';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => particle.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        createMusicalNotes();
+
+        // Auto-start with a birthday song
+        setTimeout(() => {
+            showCategory('birthday');
+            alert('🎵 Welcome to your birthday music box! 🎂\n\nI\'ve prepared some amazing Indian, Korean, and birthday songs just for you! Tap any song to start the party! 🎉');
+        }, 1000);
+    </script>
+</body>
+</html>
